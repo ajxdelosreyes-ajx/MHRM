@@ -2,7 +2,7 @@ import { auth } from "@/lib/firebase"; // your file that exports `auth`
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
 import { onAuthStateChanged } from "firebase/auth";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 
 const ONBOARD_KEY = "has_seen_onboarding";
@@ -19,11 +19,12 @@ export default function Index() {
         const seen = (await AsyncStorage.getItem(ONBOARD_KEY)) === "1";
 
         unsub = onAuthStateChanged(auth, (user) => {
-          const target = !seen
-            ? "/onboarding"
-            : user
-            ? "/(tabs)"
-            : "/login";
+          // const target = !seen
+          //   ? "/onboarding"
+          //   : user
+          //   ? "/(tabs)"
+          //   : "/login";
+          const target = user ? "/(tabs)" : "/login";
 
           // Navigate once
           router.replace(target);

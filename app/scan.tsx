@@ -4,7 +4,7 @@ import { auth } from "@/lib/firebase";
 import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { get, getDatabase, ref, set } from "firebase/database";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -18,7 +18,7 @@ import {
   View,
 } from "react-native";
 
-const USE_MOCK = true;
+const USE_MOCK = false;
 
 const gen9 = () =>
   String(Math.floor(100_000_000 + Math.random() * 900_000_000));

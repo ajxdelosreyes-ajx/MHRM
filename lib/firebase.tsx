@@ -13,15 +13,15 @@ import { getDatabase } from "firebase/database";
 import { Platform } from "react-native";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyC4QFemE1kLO4TCQ0gNHfLixZqQSEARu2g",
-  authDomain: "mhrm-a0b26.firebaseapp.com",
-  projectId: "mhrm-a0b26",
-  storageBucket: "mhrm-a0b26.firebasestorage.app",
-  messagingSenderId: "601236250659",
-  appId: "1:601236250659:web:1be25e978ce18f5bf49196",
+  apiKey: "AIzaSyCBe1zGbd5CsBF2bshV1wztX8JQScpK5JI",
+  authDomain: "mhrm-72fbe.firebaseapp.com",
+  projectId: "mhrm-72fbe",
+  storageBucket: "mhrm-72fbe.firebasestorage.app",
+  messagingSenderId: "569430719003",
+  appId: "1:569430719003:web:76f7d9e881aa5fcd1216be",
   measurementId: "G-0LNRWDPKY7",
   // ✅ required for Realtime Database
-  databaseURL: "https://mhrm-a0b26-default-rtdb.firebaseio.com",
+  databaseURL: "https://mhrm-72fbe-default-rtdb.firebaseio.com",
 };
 
 // Singleton app
