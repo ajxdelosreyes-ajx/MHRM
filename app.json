@@ -21,7 +21,10 @@
       },
       "googleServicesFile": "./assets/google-services.json",
       "permissions": [
-        "CAMERA","NOTIFICATIONS", "VIBRATE", "INTERNET"
+        "CAMERA",
+        "NOTIFICATIONS",
+        "VIBRATE",
+        "INTERNET"
       ],
       "edgeToEdgeEnabled": true,
       "package": "com.ggajax.mhrm"
@@ -42,10 +45,18 @@
           "backgroundColor": "#ffffff"
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "6ffd32e4-33ba-40e6-a3ac-44c7cb131e61"
+      }
+    },
+    "owner": "code-panda"
   }
 }
