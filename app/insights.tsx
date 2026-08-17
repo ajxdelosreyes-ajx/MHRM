@@ -130,7 +130,9 @@ export default function InsightsScreen() {
 
     const offUser = onValue(userRef, (snap) => {
       const val = snap.val() ?? {};
-      const paymentFlag = !!val.payment;
+      const payment = !!val.payment;
+      const subscriptionEnd = val.subscription_end ? new Date(val.subscription_end) : null;
+      const paymentFlag = payment || (subscriptionEnd ? subscriptionEnd >= new Date() : false);
       setIsPaidPlan(paymentFlag);
     });
 

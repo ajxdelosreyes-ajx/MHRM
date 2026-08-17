@@ -206,7 +206,7 @@ export default function SignupScreen() {
 
       <View style={{ marginTop: 12, alignItems: "center" }}>
         <ThemedText style={{ fontSize: 16 }}>
-          Don’t have an account?{" "}
+          Already have an Account?{" "}
           <Pressable
             onPress={() => !submitting && router.push("/login")}
             disabled={submitting}

@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "mhrm",
-    "slug": "mhrm",
+    "name": "Trackora",
+    "slug": "trackora",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "mhrm",
+    "scheme": "Trackora",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -54,7 +54,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "cb9103e3-ee58-4cc1-876e-c7cd46f18a66"
+        "projectId": "d376e1c2-db49-41cc-99dd-d373a9973772"
       }
     },
     "owner": "code-panda-2"

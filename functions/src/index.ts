@@ -1,6 +1,18 @@
 // functions/src/index.ts
 import axios from "axios";
+import * as admin from "firebase-admin";
 import * as functions from "firebase-functions/v1";
+
+if (!admin.apps.length) {
+  admin.initializeApp();
+}
+
+const DATABASE = admin.database();
+
+const PRO_PLAN_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+
+const isActivePlan = (expiresAt: number) =>
+  expiresAt > Date.now();
 
 // HTTP function to create a Xendit invoice
 export const createXenditInvoice = functions
@@ -48,10 +60,11 @@ export const createXenditInvoice = functions
           external_id: externalId,
           amount,
           description: description || "Receipt Manager Pro Plan",
-          success_redirect_url:
-            "https://your-app-domain.com/payment-success",
-          failure_redirect_url:
-            "https://your-app-domain.com/payment-failed",
+          success_redirect_url: "mhrm://payment-success",
+          failure_redirect_url: "mhrm://payment-failed",
+          metadata: {
+            userId,
+          },
         },
         {
           auth: {
@@ -77,6 +90,52 @@ export const createXenditInvoice = functions
         error: "Failed to create Xendit invoice",
         details: err?.response?.data || err.message,
       });
+      return;
+    }
+  });
+
+export const xenditInvoiceWebhook = functions
+  .region("asia-southeast1")
+  .https.onRequest(async (req, res): Promise<void> => {
+    res.set("Access-Control-Allow-Origin", "*");
+    res.set("Access-Control-Allow-Headers", "Content-Type");
+    res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+
+    if (req.method === "OPTIONS") {
+      res.status(204).send("");
+      return;
+    }
+
+    try {
+      const payload = req.body || {};
+      const invoice = (payload.data ?? payload) as any;
+      const status = invoice?.status;
+      const metadata = invoice?.metadata ?? {};
+      const userId = metadata.userId || null;
+
+      if (!userId) {
+        console.error("Webhook missing userId metadata", invoice);
+        res.status(400).json({ error: "Missing userId metadata" });
+        return;
+      }
+
+      if (status === "PAID") {
+        const expiresAt = Date.now() + PRO_PLAN_DURATION_MS;
+        await DATABASE.ref(`users/${userId}`).update({
+          payment: true,
+          paymentExpires: expiresAt,
+        });
+      } else if (status === "EXPIRED" || status === "FAILED" || status === "CANCELLED") {
+        await DATABASE.ref(`users/${userId}`).update({
+          payment: false,
+        });
+      }
+
+      res.status(200).json({ success: true });
+      return;
+    } catch (err: any) {
+      console.error("Webhook handler error:", err);
+      res.status(500).json({ error: "Webhook processing failed" });
       return;
     }
   });

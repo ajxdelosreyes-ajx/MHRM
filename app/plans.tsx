@@ -7,7 +7,7 @@ import { onValue, ref } from "firebase/database";
 import React, { useEffect, useRef, useState } from "react"; // 👈 useRef added
 import {
   Alert,
-  Modal, // 👈 Modal added
+  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -39,10 +39,10 @@ export default function PlansScreen() {
     const userRef = ref(db, `users/${uid}`);
     const off = onValue(userRef, (snap) => {
       const val = snap.val() ?? {};
-      const payment = !!val.payment;
-
+      const payment = val.payment === true;
+      const activePayment = payment;
       // Detect transition: false -> true (but ignore the very first null -> value)
-      if (prevPaymentRef.current === false && payment === true) {
+      if (prevPaymentRef.current === false && activePayment === true) {
         setShowPaymentSuccess(true);
       }
 
@@ -50,9 +50,9 @@ export default function PlansScreen() {
         // first load, don't show modal even if already Pro
       }
 
-      prevPaymentRef.current = payment; // update previous value
+      prevPaymentRef.current = activePayment; // update previous value
 
-      setIsPaidPlan(payment);
+      setIsPaidPlan(activePayment);
       setLoadingPlan(false);
     });
 
