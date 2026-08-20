@@ -27,8 +27,8 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="mhrm"/>
-        <data android:scheme="exp+mhrm"/>
+        <data android:scheme="trackora"/>
+        <data android:scheme="exp+trackora"/>
       </intent-filter>
     </activity>
   </application>

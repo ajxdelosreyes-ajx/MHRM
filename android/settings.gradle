@@ -1,4 +1,13 @@
 pluginManagement {
+  // Force-delete the autolinking cache so it always regenerates with correct
+  // paths on the build machine. Prevents Windows-path cache from reaching the
+  // EAS Linux builder via EAS cache restoration. Empty autolinked projects
+  // then produce "No variants exist" for every native module.
+  def autolinkingCacheDir = new File(rootDir, "build/generated/autolinking")
+  if (!System.getProperty("os.name").toLowerCase().contains("windows")) {
+    autolinkingCacheDir.deleteDir()
+  }
+
   def reactNativeGradlePlugin = new File(
     providers.exec {
       workingDir(rootDir)
@@ -31,7 +40,7 @@ extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
 }
 expoAutolinking.useExpoModules()
 
-rootProject.name = 'mhrm'
+rootProject.name = 'Trackora'
 
 expoAutolinking.useExpoVersionCatalog()
 

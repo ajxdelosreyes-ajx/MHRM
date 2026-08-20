@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 export default function AboutScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>MHRM App</Text>
+      <Text style={styles.title}>Trackora</Text>
       <Text style={styles.mono}>Version 0.1.0</Text>
       <Text style={styles.body}>
         A simple way to scan receipts and track spending. A Capstone presented to _______.

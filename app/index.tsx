@@ -19,12 +19,11 @@ export default function Index() {
         const seen = (await AsyncStorage.getItem(ONBOARD_KEY)) === "1";
 
         unsub = onAuthStateChanged(auth, (user) => {
-          // const target = !seen
-          //   ? "/onboarding"
-          //   : user
-          //   ? "/(tabs)"
-          //   : "/login";
-          const target = user ? "/(tabs)" : "/login";
+          const target = !seen
+            ? "/onboarding"
+            : user
+              ? "/(tabs)"
+              : "/login";
 
           // Navigate once
           router.replace(target);
